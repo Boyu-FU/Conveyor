@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> LOCKED
+    LOCKED --> UNLOCKED: COIN
+    UNLOCKED --> UNLOCKED: PUSH
+    UNLOCKED --> LOCKED: PASS / TIMEOUT

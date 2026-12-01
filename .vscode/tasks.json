@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Bootstrap Tests (PlatformIO native)",
+      "type": "shell",
+      "command": "pio test -e native",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bootstrap Tests (Docker)",
+      "type": "shell",
+      "command": "docker compose --profile test run --rm native-tests",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bootstrap Traffic FSM (Docker)",
+      "type": "shell",
+      "command": "docker compose --profile test run --rm traffic-fsm",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Bootstrap Start WMS (Docker)",
+      "type": "shell",
+      "command": "docker compose up -d dolibarr-mariadb dolibarr dolibarr-phpmyadmin",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

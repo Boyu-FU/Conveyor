@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> RED
+    RED --> GREEN: TIMER_TICK
+    GREEN --> YELLOW: TIMER_TICK
+    YELLOW --> RED: TIMER_TICK
+    RED --> ERROR: FAULT
+    GREEN --> ERROR: FAULT
+    YELLOW --> ERROR: FAULT
+    ERROR --> RED: RESET
